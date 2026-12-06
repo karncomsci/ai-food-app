@@ -3,70 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#060d1f">
-<title>CalSnap — ถ่ายรูป รู้แคลอรี่</title>
+<meta name="theme-color" content="#eaf4ff">
+<title>CalSnap</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-tailwind.config = { theme: { extend: {
-  fontFamily: { sans: ['Prompt', 'system-ui', 'sans-serif'] },
-  colors: { navy: { 950: '#060d1f', 900: '#0a1730', 800: '#0f2247', 700: '#16305f' }, gold: { 300: '#f0dca8', 400: '#e3c57a' } }
-} } };
+tailwind.config = { theme: { extend: { fontFamily: { sans: ['Prompt', 'system-ui', 'sans-serif'] }, colors: { ink: '#0f2a52' } } } };
 </script>
 <style>
-  body { background: radial-gradient(120% 80% at 50% -10%, #173a78 0%, #0a1730 45%, #060d1f 100%) fixed; -webkit-tap-highlight-color: transparent; }
-  .card { background: linear-gradient(160deg, rgba(120,170,255,.13), rgba(120,170,255,.04)); border: 1px solid rgba(160,200,255,.16); border-radius: 1.25rem; }
-  .glass { background: rgba(10,23,48,.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(160,200,255,.16); }
-  .field { width: 100%; background: rgba(6,13,31,.6); border: 1px solid rgba(160,200,255,.2); border-radius: .75rem; padding: .6rem .8rem; color: #e8f1ff; outline: none; transition: border-color .2s; }
-  .field:focus { border-color: #7cc0ff; }
-  .field::placeholder { color: rgba(190,210,240,.4); }
-  select.field option { background: #0a1730; }
+  body { background: linear-gradient(180deg, #dcecff 0%, #f3f9ff 38%, #ffffff 100%) fixed; -webkit-tap-highlight-color: transparent; }
+  .card { background: #fff; border: 1px solid #dbeafe; border-radius: 1.25rem; box-shadow: 0 10px 30px -14px rgba(37,99,235,.28); }
+  .glass { background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid #dbeafe; box-shadow: 0 -8px 30px -16px rgba(37,99,235,.3); }
+  .soft { background: #f0f7ff; }
+  .field { width: 100%; background: #fff; border: 1px solid #bfdbfe; border-radius: .75rem; padding: .6rem .8rem; color: #0f2a52; outline: none; transition: border-color .2s, box-shadow .2s; }
+  .field:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
+  .field::placeholder { color: #9fb3cc; }
   .btn { border-radius: .9rem; padding: .7rem 1rem; font-weight: 500; transition: transform .15s, opacity .2s, background-color .2s; }
   .btn:active { transform: scale(.96); }
-  .btn-primary { background: linear-gradient(135deg, #5db4ff, #2f7bf0); color: #04122b; }
-  .btn-ghost { background: rgba(120,170,255,.1); border: 1px solid rgba(160,200,255,.2); color: #cfe3ff; }
-  .btn-danger { background: rgba(255,90,110,.12); border: 1px solid rgba(255,120,140,.35); color: #ffb3bf; }
+  .btn-primary { background: linear-gradient(135deg, #4aa8ff, #2563eb); color: #fff; box-shadow: 0 8px 18px -8px rgba(37,99,235,.6); }
+  .btn-ghost { background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; }
+  .btn-danger { background: #fff1f2; border: 1px solid #fecdd3; color: #e11d48; }
   .fade-up { animation: fadeUp .45s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   .sheet-in { animation: sheetIn .35s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes sheetIn { from { transform: translateY(100%); } to { transform: none; } }
   .shimmer { position: relative; overflow: hidden; }
-  .shimmer::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-100%); animation: shimmer 1.2s infinite; }
+  .shimmer::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.5) 50%, transparent 70%); transform: translateX(-100%); animation: shimmer 1.2s infinite; }
   @keyframes shimmer { to { transform: translateX(100%); } }
   #ringArc { transition: stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1), stroke .4s; }
   .bar { transition: height .7s cubic-bezier(.2,.7,.2,1); }
-  .fab { box-shadow: 0 8px 24px rgba(60,140,255,.45), 0 0 0 4px rgba(6,13,31,.9); }
-  .gold-text { background: linear-gradient(120deg, #f6e7bd, #e3c57a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .fab { box-shadow: 0 10px 24px rgba(37,99,235,.45), 0 0 0 5px #fff; }
+  .accent { background: linear-gradient(120deg, #38a0ff, #1d4ed8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .muted { color: #64789a; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
-<body class="font-sans text-slate-100 min-h-screen">
+<body class="font-sans text-ink min-h-screen">
 <div class="max-w-md mx-auto px-4 pt-5 pb-32">
   <header class="flex items-center justify-between mb-5">
     <div>
-      <h1 class="text-2xl font-semibold tracking-wide">Cal<span class="gold-text">Snap</span></h1>
-      <p class="text-xs text-sky-200/60">ถ่ายรูป รู้แคลอรี่</p>
+      <h1 class="text-2xl font-semibold tracking-wide">Cal<span class="accent">Snap</span></h1>
+      <p id="tagline" class="text-xs muted"></p>
     </div>
-    <div id="headDate" class="text-xs text-sky-200/70 text-right"></div>
+    <div class="text-right">
+      <button id="langBtn" class="btn btn-ghost !py-1 !px-3 text-xs" onclick="toggleLang()"></button>
+      <div id="headDate" class="text-xs muted mt-1"></div>
+    </div>
   </header>
   <main id="view"></main>
 </div>
 
 <nav class="glass fixed bottom-0 inset-x-0 z-20 rounded-t-3xl">
-  <div class="max-w-md mx-auto grid grid-cols-5 items-end text-xs h-16 pb-1">
-    <button class="tab py-2" data-tab="today" onclick="go('today')">🏠<div>วันนี้</div></button>
-    <button class="tab py-2" data-tab="history" onclick="go('history')">📊<div>ประวัติ</div></button>
-    <div class="flex justify-center">
-      <button onclick="openEntry()" aria-label="เพิ่มบันทึกการกิน" class="fab btn btn-primary !rounded-full w-16 h-16 -translate-y-5 text-2xl !p-0">📷</button>
-    </div>
-    <button class="tab py-2" data-tab="settings" onclick="go('settings')">⚙️<div>ตั้งค่า</div></button>
-    <button class="py-2 text-sky-200/60" onclick="openWeight()">⚖️<div>น้ำหนัก</div></button>
-  </div>
+  <div id="navRow" class="max-w-md mx-auto grid grid-cols-5 items-end text-xs h-16 pb-1"></div>
 </nav>
 
-<div id="overlay" class="hidden fixed inset-0 z-30 bg-black/60 flex items-end justify-center" onclick="if(event.target===this&&!sheetLocked)closeSheet()">
+<div id="overlay" class="hidden fixed inset-0 z-30 bg-slate-900/40 flex items-end justify-center" onclick="if(event.target===this&&!sheetLocked)closeSheet()">
   <div id="sheet" class="glass sheet-in w-full max-w-md rounded-t-3xl p-5 max-h-[92vh] overflow-y-auto"></div>
 </div>
 <div id="toast" class="fixed top-4 inset-x-0 z-40 flex justify-center pointer-events-none"></div>
@@ -74,12 +67,91 @@ tailwind.config = { theme: { extend: {
 <script>
 'use strict';
 const KEY = 'calsnap.v1', KEY_API = 'calsnap.apikey', DEFAULT_MODEL = 'gpt-6-luna';
-const ACT = [[1.2, 'นั่งทำงาน แทบไม่ออกกำลังกาย'], [1.375, 'ออกกำลังกายเบา 1–3 วัน/สัปดาห์'], [1.55, 'ออกกำลังกายปานกลาง 3–5 วัน/สัปดาห์'], [1.725, 'ออกกำลังกายหนัก 6–7 วัน/สัปดาห์'], [1.9, 'ใช้แรงงานหนักหรือนักกีฬา']];
-const GOALS = { lose: ['ลดน้ำหนัก', -500], keep: ['คงน้ำหนัก', 0], gain: ['เพิ่มน้ำหนัก', 300] };
-const BMI_LV = [[18.5, 'น้ำหนักน้อย', '#7cc0ff'], [23, 'ปกติ', '#5fe0a8'], [25, 'น้ำหนักเกิน', '#f0dca8'], [30, 'อ้วนระดับ 1', '#ffb072'], [Infinity, 'อ้วนระดับ 2', '#ff7d8f']];
+const ACT = [1.2, 1.375, 1.55, 1.725, 1.9];
+const GOALS = { lose: -500, keep: 0, gain: 300 };
+const BMI_LV = [[18.5, '#3b9cff'], [23, '#22b07d'], [25, '#e0a100'], [30, '#f2792b'], [Infinity, '#e5484d']];
+
+/* ---------- i18n ---------- */
+const T = {
+  th: {
+    locale: 'th-TH', other: 'EN', tagline: 'ถ่ายรูป รู้แคลอรี่',
+    navToday: 'วันนี้', navHistory: 'ประวัติ', navSettings: 'ตั้งค่า', navWeight: 'น้ำหนัก', addAria: 'เพิ่มบันทึกการกิน',
+    storageFull: 'พื้นที่เก็บข้อมูลเต็ม บันทึกไม่สำเร็จ',
+    noEntriesToday: 'ยังไม่มีบันทึกการกินวันนี้<br>แตะปุ่ม 📷 เพื่อเริ่มบันทึก', noEntriesDay: 'ไม่มีบันทึกการกินในวันนี้',
+    nItems: n => n + ' รายการ', byAI: 'ประมาณโดย AI', timeSuffix: ' น.',
+    bmiTitle: 'ดัชนีมวลกาย (BMI)', kg: 'กก.', cm: 'ซม.', asianNote: 'เกณฑ์สำหรับคนเอเชีย',
+    bmiLv: ['น้ำหนักน้อย', 'ปกติ', 'น้ำหนักเกิน', 'อ้วนระดับ 1', 'อ้วนระดับ 2'],
+    remaining: 'คงเหลือ', over: 'เกินเป้าหมาย', consumed: 'กินไปแล้ว', dailyGoal: 'เป้าหมายรายวัน', todayEntries: 'บันทึกการกินวันนี้',
+    last7: 'แคลอรี่ 7 วันล่าสุด', noData: 'ไม่มีข้อมูล', avg: (v, n) => `เฉลี่ย <b>${v}</b> kcal จาก ${n} วันที่บันทึก`,
+    weight: 'น้ำหนัก', addWeight: '+ บันทึกน้ำหนัก', needTwo: 'บันทึกน้ำหนักอย่างน้อย 2 ครั้งเพื่อดูกราฟ', del: 'ลบ',
+    entriesOfDay: 'บันทึกของวัน', dayAte: (k, g) => `กินไป ${k} / เป้าหมาย ${g} kcal`, dayOver: v => `เกิน ${v}`, dayLeft: v => `คงเหลือ ${v}`,
+    sex: 'เพศ', male: 'ชาย', female: 'หญิง', age: 'อายุ (ปี)', height: 'ส่วนสูง (ซม.)', weightKg: 'น้ำหนัก (กก.)', latestWeight: 'น้ำหนักล่าสุด',
+    activity: 'ระดับกิจกรรม', act: ['นั่งทำงาน แทบไม่ออกกำลังกาย', 'ออกกำลังกายเบา 1–3 วัน/สัปดาห์', 'ออกกำลังกายปานกลาง 3–5 วัน/สัปดาห์', 'ออกกำลังกายหนัก 6–7 วัน/สัปดาห์', 'ใช้แรงงานหนักหรือนักกีฬา'],
+    weightGoal: 'เป้าหมายน้ำหนัก', goal: { lose: 'ลดน้ำหนัก', keep: 'คงน้ำหนัก', gain: 'เพิ่มน้ำหนัก' }, perDay: 'kcal/วัน',
+    errAge: 'กรุณากรอกอายุ 10–100 ปี', errHeight: 'กรุณากรอกส่วนสูง 100–230 ซม.', errWeight: 'กรุณากรอกน้ำหนัก 25–300 กก.', errCustom: 'เป้าหมายที่กำหนดเองต้องอยู่ระหว่าง 800–6,000', errKey: 'กรุณาใส่ API key',
+    profile: 'โปรไฟล์', tdee: 'พลังงานที่ร่างกายใช้ต่อวัน (TDEE)', calcGoal: 'เป้าหมายที่คำนวณได้', customGoal: 'กำหนดเป้าหมายเอง (kcal/วัน) — เว้นว่างเพื่อใช้ค่าที่คำนวณ',
+    saveProfile: 'บันทึกโปรไฟล์', goalNote: 'เป้าหมายใหม่มีผลตั้งแต่วันนี้ ไม่เปลี่ยนประวัติของวันที่ผ่านมา', profileSaved: 'บันทึกโปรไฟล์แล้ว',
+    aiTitle: 'AI วิเคราะห์รูปอาหาร', aiDesc: 'ใช้ API key ของ OpenAI ของคุณเอง key เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น และส่งตรงไปที่ OpenAI',
+    keyOn: '● บันทึก key แล้ว', keyOff: '○ ยังไม่ได้ใส่ key', keyPhNew: 'ใส่ key ใหม่เพื่อเปลี่ยน', saveKey: 'บันทึก key', delKey: 'ลบ key', keyDeleted: 'ลบ key แล้ว', keySaved: 'บันทึก key แล้ว',
+    model: 'โมเดล', modelSaved: 'บันทึกโมเดลแล้ว', language: 'ภาษา',
+    backup: 'สำรองข้อมูล', backupDesc: 'ข้อมูลอยู่ในเบราว์เซอร์เครื่องนี้เท่านั้น ไฟล์ที่ส่งออกไม่รวม API key', exportBtn: 'ส่งออก JSON', importBtn: 'นำเข้า JSON', clearAll: 'ลบข้อมูลทั้งหมด',
+    importConfirm: n => `นำเข้าข้อมูล ${n} บันทึก และแทนที่ข้อมูลปัจจุบันทั้งหมด?`, imported: 'นำเข้าข้อมูลแล้ว', badFile: 'ไฟล์ไม่ถูกต้อง นำเข้าไม่ได้', clearConfirm: 'ลบข้อมูลทั้งหมดรวมถึง API key? การลบนี้ย้อนกลับไม่ได้',
+    recordWeight: 'บันทึกน้ำหนัก', weighDate: 'วันที่ชั่ง', cancel: 'ยกเลิก', save: 'บันทึก', weightSaved: 'บันทึกน้ำหนักแล้ว', needOneWeight: 'ต้องมีบันทึกน้ำหนักอย่างน้อย 1 รายการ', delWeightConfirm: 'ลบบันทึกน้ำหนักนี้?',
+    welcome: 'ยินดีต้อนรับสู่', onboardDesc: 'กรอกข้อมูลร่างกายเพื่อคำนวณเป้าหมายแคลอรี่รายวันและ BMI ของคุณ', start: 'เริ่มใช้งาน',
+    editEntry: 'แก้ไขบันทึกการกิน', addEntry: 'เพิ่มบันทึกการกิน', close: 'ปิด', takePhoto: '📷 ถ่ายรูป', pickPhoto: '🖼️ เลือกรูป', photoAlt: 'รูปอาหาร',
+    hintPh: 'คำใบ้ให้ AI (ไม่บังคับ) เช่น ข้าวครึ่งจาน ไม่ใส่น้ำตาล', analyze: '✨ วิเคราะห์ด้วย AI', analyzing: 'กำลังวิเคราะห์…', analyzeAgain: '✨ วิเคราะห์ด้วย AI อีกครั้ง',
+    needKey: 'ต้องใช้ API key ของ OpenAI เพื่อวิเคราะห์รูป (เก็บไว้ในเครื่องนี้เท่านั้น)', useKey: 'ใช้ key',
+    foodItems: 'รายการอาหาร', total: 'รวม', addItem: '+ เพิ่มรายการอาหาร', eatTime: 'วันและเวลาที่กิน', foodName: 'ชื่ออาหาร', portionPh: 'ปริมาณ เช่น 1 จาน', delItem: 'ลบรายการ',
+    cantOpen: 'เปิดรูปนี้ไม่ได้', failSuffix: ' — ลองใหม่ หรือกรอกรายการอาหารเองด้านล่างได้เลย',
+    e401: 'API key ไม่ถูกต้อง ตรวจสอบในหน้าตั้งค่า', e403: 'key นี้ไม่มีสิทธิ์ใช้โมเดลนี้', e404: m => `ไม่พบโมเดล "${m}" ตรวจชื่อโมเดลในหน้าตั้งค่า`, e429: 'เครดิตหมดหรือเรียกใช้ถี่เกินไป', eOther: s => `OpenAI ตอบกลับผิดพลาด (${s})`,
+    eNoAnalyze: 'AI ไม่สามารถวิเคราะห์รูปนี้ได้', eNoFood: 'ไม่พบอาหารในรูปนี้', eNet: 'เชื่อมต่อ OpenAI ไม่ได้ ตรวจสอบอินเทอร์เน็ต', eParse: 'อ่านผลลัพธ์จาก AI ไม่ได้',
+    aiWarn: '⚠ ค่าประมาณจาก AI อาจคลาดเคลื่อน โปรดตรวจและแก้ไขก่อนกดบันทึก',
+    needItem: 'เพิ่มรายการอาหารอย่างน้อย 1 รายการ', needName: 'กรุณาใส่ชื่ออาหารให้ครบ', needKcal: 'กรุณาใส่แคลอรี่ให้ครบ (0–9,999)', badTime: 'วันและเวลาไม่ถูกต้อง',
+    saved: 'บันทึกแล้ว', delEntryConfirm: 'ลบบันทึกการกินนี้? การลบย้อนกลับไม่ได้', deleted: 'ลบแล้ว',
+    aiLang: 'ตั้งชื่ออาหารและปริมาณเป็นภาษาไทย', userHint: 'ข้อมูลเพิ่มเติมจากผู้ใช้: ', userDefault: 'ประมาณแคลอรี่ของอาหารในรูปนี้'
+  },
+  en: {
+    locale: 'en-US', other: 'ไทย', tagline: 'Snap a photo, know your calories',
+    navToday: 'Today', navHistory: 'History', navSettings: 'Settings', navWeight: 'Weight', addAria: 'Add meal entry',
+    storageFull: 'Storage is full. Could not save.',
+    noEntriesToday: 'No meal entries yet today<br>Tap 📷 to add one', noEntriesDay: 'No meal entries on this day',
+    nItems: n => n + (n === 1 ? ' item' : ' items'), byAI: 'AI estimate', timeSuffix: '',
+    bmiTitle: 'Body mass index (BMI)', kg: 'kg', cm: 'cm', asianNote: 'Asian BMI cut-offs',
+    bmiLv: ['Underweight', 'Normal', 'Overweight', 'Obese class 1', 'Obese class 2'],
+    remaining: 'Remaining', over: 'Over goal', consumed: 'Consumed', dailyGoal: 'Daily goal', todayEntries: "Today's meal entries",
+    last7: 'Calories, last 7 days', noData: 'No data', avg: (v, n) => `Avg <b>${v}</b> kcal over ${n} logged day${n === 1 ? '' : 's'}`,
+    weight: 'Weight', addWeight: '+ Log weight', needTwo: 'Log your weight at least twice to see the chart', del: 'Delete',
+    entriesOfDay: 'Entries for day', dayAte: (k, g) => `Consumed ${k} / goal ${g} kcal`, dayOver: v => `over by ${v}`, dayLeft: v => `${v} remaining`,
+    sex: 'Sex', male: 'Male', female: 'Female', age: 'Age (years)', height: 'Height (cm)', weightKg: 'Weight (kg)', latestWeight: 'Latest weight',
+    activity: 'Activity level', act: ['Sedentary, little or no exercise', 'Light exercise 1–3 days/week', 'Moderate exercise 3–5 days/week', 'Hard exercise 6–7 days/week', 'Physical job or athlete'],
+    weightGoal: 'Weight goal', goal: { lose: 'Lose weight', keep: 'Maintain weight', gain: 'Gain weight' }, perDay: 'kcal/day',
+    errAge: 'Enter an age from 10 to 100', errHeight: 'Enter a height from 100 to 230 cm', errWeight: 'Enter a weight from 25 to 300 kg', errCustom: 'A custom goal must be between 800 and 6,000', errKey: 'Enter an API key',
+    profile: 'Profile', tdee: 'Daily energy use (TDEE)', calcGoal: 'Calculated goal', customGoal: 'Custom goal (kcal/day) — leave blank to use the calculated value',
+    saveProfile: 'Save profile', goalNote: 'A new goal applies from today. Past days keep their own goal.', profileSaved: 'Profile saved',
+    aiTitle: 'AI food photo analysis', aiDesc: 'Uses your own OpenAI API key. The key stays in this browser only and is sent straight to OpenAI.',
+    keyOn: '● Key saved', keyOff: '○ No key yet', keyPhNew: 'Enter a new key to replace it', saveKey: 'Save key', delKey: 'Delete key', keyDeleted: 'Key deleted', keySaved: 'Key saved',
+    model: 'Model', modelSaved: 'Model saved', language: 'Language',
+    backup: 'Backup', backupDesc: 'Your data lives in this browser only. The exported file does not include the API key.', exportBtn: 'Export JSON', importBtn: 'Import JSON', clearAll: 'Delete all data',
+    importConfirm: n => `Import ${n} entries and replace all current data?`, imported: 'Data imported', badFile: 'Invalid file. Could not import.', clearConfirm: 'Delete all data including the API key? This cannot be undone.',
+    recordWeight: 'Log weight', weighDate: 'Date weighed', cancel: 'Cancel', save: 'Save', weightSaved: 'Weight saved', needOneWeight: 'At least one weight entry is required', delWeightConfirm: 'Delete this weight entry?',
+    welcome: 'Welcome to', onboardDesc: 'Enter your body details to calculate your daily calorie goal and BMI.', start: 'Get started',
+    editEntry: 'Edit meal entry', addEntry: 'Add meal entry', close: 'Close', takePhoto: '📷 Take photo', pickPhoto: '🖼️ Choose photo', photoAlt: 'Food photo',
+    hintPh: 'Hint for AI (optional), e.g. half a plate of rice, no sugar', analyze: '✨ Analyze with AI', analyzing: 'Analyzing…', analyzeAgain: '✨ Analyze with AI again',
+    needKey: 'An OpenAI API key is needed to analyze photos (stored on this device only)', useKey: 'Use key',
+    foodItems: 'Food items', total: 'Total', addItem: '+ Add food item', eatTime: 'Date and time eaten', foodName: 'Food name', portionPh: 'Portion, e.g. 1 plate', delItem: 'Remove item',
+    cantOpen: 'Could not open this image', failSuffix: ' — try again, or enter the food items yourself below',
+    e401: 'Invalid API key. Check it in Settings.', e403: 'This key cannot use this model', e404: m => `Model "${m}" not found. Check the model name in Settings.`, e429: 'Out of credit or too many requests', eOther: s => `OpenAI returned an error (${s})`,
+    eNoAnalyze: 'AI could not analyze this photo', eNoFood: 'No food found in this photo', eNet: 'Could not reach OpenAI. Check your internet connection.', eParse: 'Could not read the AI result',
+    aiWarn: '⚠ AI estimates can be off. Review and correct them before saving.',
+    needItem: 'Add at least one food item', needName: 'Enter a name for every food item', needKcal: 'Enter calories for every item (0–9,999)', badTime: 'Invalid date and time',
+    saved: 'Saved', delEntryConfirm: 'Delete this meal entry? This cannot be undone.', deleted: 'Deleted',
+    aiLang: 'Write food names and portions in English', userHint: 'Extra information from the user: ', userDefault: 'Estimate the calories of the food in this photo'
+  }
+};
+function L() { return T[S.settings.lang] || T.th; }
 
 let S = load();
-let tab = 'today', viewDay = dkey(new Date()), draft = null, sheetLocked = false, lastConsumed = 0;
+let tab = 'today', viewDay = dkey(new Date()), draft = null, sheetLocked = false, onboarding = false, lastConsumed = 0;
 
 /* ---------- storage ---------- */
 function load() {
@@ -87,7 +159,7 @@ function load() {
   return norm({});
 }
 function norm(s) {
-  return { profile: s.profile || null, weights: s.weights || [], entries: s.entries || [], goals: s.goals || {}, settings: Object.assign({ model: DEFAULT_MODEL }, s.settings) };
+  return { profile: s.profile || null, weights: s.weights || [], entries: s.entries || [], goals: s.goals || {}, settings: Object.assign({ model: DEFAULT_MODEL, lang: 'th' }, s.settings) };
 }
 function save() {
   for (;;) {
@@ -95,24 +167,24 @@ function save() {
     catch (e) {
       // พื้นที่เต็ม: ลบ thumbnail ของบันทึกเก่าสุดก่อน เก็บตัวเลขไว้
       const old = S.entries.filter(x => x.thumb).sort((a, b) => a.ts - b.ts)[0];
-      if (!old) { toast('พื้นที่เก็บข้อมูลเต็ม บันทึกไม่สำเร็จ', true); return false; }
+      if (!old) { toast(L().storageFull, true); return false; }
       delete old.thumb;
     }
   }
 }
 
 /* ---------- helpers ---------- */
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fmt = n => Math.round(n).toLocaleString('en-US');
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
 function pad(n) { return String(n).padStart(2, '0'); }
 function dkey(d) { d = new Date(d); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
 function dtLocal(ts) { const d = new Date(ts); return dkey(d) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
-function thDate(key, opt) { const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('th-TH', opt || { weekday: 'long', day: 'numeric', month: 'long' }); }
-const today = () => dkey(new Date());
+function fDate(key, opt) { const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString(L().locale, opt || { weekday: 'long', day: 'numeric', month: 'long' }); }
+function today() { return dkey(new Date()); }
 function toast(msg, bad) {
   const el = document.createElement('div');
-  el.className = 'fade-up glass rounded-full px-4 py-2 text-sm ' + (bad ? 'text-rose-200' : 'text-sky-100');
+  el.className = 'fade-up glass rounded-full px-4 py-2 text-sm ' + (bad ? 'text-rose-600' : 'text-blue-700');
   el.textContent = msg; $('toast').replaceChildren(el);
   setTimeout(() => el.remove(), 2800);
 }
@@ -126,97 +198,113 @@ function tdee() {
 }
 function autoGoal() {
   const t = tdee(); if (!t) return null;
-  return Math.round(Math.max(t + GOALS[S.profile.goalType][1], S.profile.sex === 'male' ? 1500 : 1200));
+  return Math.round(Math.max(t + GOALS[S.profile.goalType], S.profile.sex === 'male' ? 1500 : 1200));
 }
 function currentGoal() { return (S.profile && S.profile.customGoal) || autoGoal() || 2000; }
 function goalFor(day) { return S.goals[day] ?? currentGoal(); }
 function syncTodayGoal() { S.goals[today()] = currentGoal(); }
 function bmi() { const w = latestWeight(); if (!w || !S.profile) return null; const h = S.profile.height / 100; return w / (h * h); }
-function bmiLevel(v) { return BMI_LV.find(l => v < l[0]); }
-const entryKcal = e => e.items.reduce((s, i) => s + (+i.kcal || 0), 0);
-const dayEntries = day => S.entries.filter(e => dkey(e.ts) === day).sort((a, b) => a.ts - b.ts);
-const dayKcal = day => dayEntries(day).reduce((s, e) => s + entryKcal(e), 0);
+function bmiIdx(v) { return BMI_LV.findIndex(l => v < l[0]); }
+function entryKcal(e) { return e.items.reduce((s, i) => s + (+i.kcal || 0), 0); }
+function dayEntries(day) { return S.entries.filter(e => dkey(e.ts) === day).sort((a, b) => a.ts - b.ts); }
+function dayKcal(day) { return dayEntries(day).reduce((s, e) => s + entryKcal(e), 0); }
+
+/* ---------- chrome / language ---------- */
+function renderChrome() {
+  const l = L();
+  document.documentElement.lang = S.settings.lang;
+  document.title = 'CalSnap — ' + l.tagline;
+  $('tagline').textContent = l.tagline; $('langBtn').textContent = '🌐 ' + l.other; $('headDate').textContent = fDate(today());
+  const tb = (id, ic, label) => `<button class="py-2 ${tab === id ? 'text-blue-600 font-medium' : 'muted'}" onclick="go('${id}')">${ic}<div>${label}</div></button>`;
+  $('navRow').innerHTML = tb('today', '🏠', l.navToday) + tb('history', '📊', l.navHistory) +
+    `<div class="flex justify-center"><button onclick="openEntry()" aria-label="${l.addAria}" class="fab btn btn-primary !rounded-full w-16 h-16 -translate-y-5 text-2xl !p-0">📷</button></div>` +
+    tb('settings', '⚙️', l.navSettings) + `<button class="py-2 muted" onclick="openWeight()">⚖️<div>${l.navWeight}</div></button>`;
+}
+function setLang(lang) {
+  S.settings.lang = lang; save(); render();
+  if (onboarding) openOnboard(); else if (!$('overlay').classList.contains('hidden')) closeSheet();
+}
+function toggleLang() { setLang(S.settings.lang === 'en' ? 'th' : 'en'); }
 
 /* ---------- views ---------- */
 function go(t) { tab = t; if (t === 'history') viewDay = today(); render(); window.scrollTo(0, 0); }
 function render() {
-  document.querySelectorAll('.tab').forEach(b => b.className = 'tab py-2 ' + (b.dataset.tab === tab ? 'text-gold-300' : 'text-sky-200/60'));
-  $('headDate').textContent = thDate(today());
+  renderChrome();
   $('view').innerHTML = tab === 'today' ? vToday() : tab === 'history' ? vHistory() : vSettings();
   if (tab === 'today') animateToday();
   if (tab === 'history') requestAnimationFrame(() => document.querySelectorAll('.bar').forEach(b => b.style.height = b.dataset.h));
 }
 
 function entriesHTML(day) {
-  const list = dayEntries(day);
-  if (!list.length) return `<div class="card p-6 text-center text-sm text-sky-200/60">ยังไม่มีบันทึกการกิน${day === today() ? 'วันนี้<br>แตะปุ่ม 📷 เพื่อเริ่มบันทึก' : 'ในวันนี้'}</div>`;
+  const l = L(), list = dayEntries(day);
+  if (!list.length) return `<div class="card p-6 text-center text-sm muted">${day === today() ? l.noEntriesToday : l.noEntriesDay}</div>`;
   return list.map((e, i) => `
     <button onclick="openEntry('${e.id}')" class="card fade-up w-full text-left p-3 flex gap-3 items-center mb-3 active:scale-[.98] transition-transform" style="animation-delay:${i * 50}ms">
-      ${e.thumb ? `<img src="${e.thumb}" alt="" class="w-16 h-16 rounded-xl object-cover shrink-0">` : `<div class="w-16 h-16 rounded-xl bg-navy-800 flex items-center justify-center text-2xl shrink-0">🍽️</div>`}
+      ${e.thumb ? `<img src="${e.thumb}" alt="" class="w-16 h-16 rounded-xl object-cover shrink-0">` : `<div class="soft w-16 h-16 rounded-xl flex items-center justify-center text-2xl shrink-0">🍽️</div>`}
       <div class="min-w-0 flex-1">
         <div class="truncate">${esc(e.items.map(x => x.name).join(', '))}</div>
-        <div class="text-xs text-sky-200/60">${new Date(e.ts).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })} น. · ${e.items.length} รายการ${e.ai ? ' · ประมาณโดย AI' : ''}</div>
+        <div class="text-xs muted">${new Date(e.ts).toLocaleTimeString(l.locale, { hour: '2-digit', minute: '2-digit' })}${l.timeSuffix} · ${l.nItems(e.items.length)}${e.ai ? ' · ' + l.byAI : ''}</div>
       </div>
-      <div class="text-right shrink-0"><div class="text-lg font-semibold text-sky-100">${fmt(entryKcal(e))}</div><div class="text-[10px] text-sky-200/60">kcal</div></div>
+      <div class="text-right shrink-0"><div class="text-lg font-semibold text-blue-700">${fmt(entryKcal(e))}</div><div class="text-[10px] muted">kcal</div></div>
     </button>`).join('');
 }
 
 function vToday() {
-  const b = bmi();
+  const l = L(), b = bmi();
   let bmiCard = '';
   if (b) {
-    const lv = bmiLevel(b), pos = Math.min(100, Math.max(0, (b - 15) / 20 * 100));
+    const i = bmiIdx(b), pos = Math.min(100, Math.max(0, (b - 15) / 20 * 100));
     bmiCard = `
     <section class="card fade-up p-4 mb-4" style="animation-delay:80ms">
       <div class="flex items-end justify-between mb-3">
-        <div><div class="text-xs text-sky-200/60">ดัชนีมวลกาย (BMI)</div><div class="text-3xl font-semibold">${b.toFixed(1)}</div></div>
-        <div class="text-right"><div class="text-sm font-medium" style="color:${lv[2]}">${lv[1]}</div><div class="text-xs text-sky-200/60">${latestWeight()} กก. · ${S.profile.height} ซม.</div></div>
+        <div><div class="text-xs muted">${l.bmiTitle}</div><div class="text-3xl font-semibold">${b.toFixed(1)}</div></div>
+        <div class="text-right"><div class="text-sm font-medium" style="color:${BMI_LV[i][1]}">${l.bmiLv[i]}</div><div class="text-xs muted">${latestWeight()} ${l.kg} · ${S.profile.height} ${l.cm}</div></div>
       </div>
       <div class="relative pt-2">
         <div class="flex h-2 rounded-full overflow-hidden">
-          <div style="width:17.5%;background:#7cc0ff"></div><div style="width:22.5%;background:#5fe0a8"></div><div style="width:10%;background:#f0dca8"></div><div style="width:25%;background:#ffb072"></div><div style="width:25%;background:#ff7d8f"></div>
+          <div style="width:17.5%;background:#7cc0ff"></div><div style="width:22.5%;background:#4fd3a0"></div><div style="width:10%;background:#f4cf5e"></div><div style="width:25%;background:#ffa35c"></div><div style="width:25%;background:#f2707a"></div>
         </div>
-        <div class="absolute top-0 w-1 h-6 bg-white rounded-full -translate-x-1/2 shadow" style="left:${pos}%"></div>
+        <div class="absolute top-0 w-1.5 h-6 bg-ink rounded-full -translate-x-1/2 ring-2 ring-white" style="left:${pos}%"></div>
       </div>
-      <div class="relative h-4 mt-1 text-[10px] text-sky-200/50">
+      <div class="relative h-4 mt-1 text-[10px] muted">
         <span class="absolute -translate-x-1/2" style="left:17.5%">18.5</span><span class="absolute -translate-x-1/2" style="left:40%">23</span><span class="absolute -translate-x-1/2" style="left:50%">25</span><span class="absolute -translate-x-1/2" style="left:75%">30</span>
       </div>
-      <div class="text-[10px] text-sky-200/40 mt-1">เกณฑ์สำหรับคนเอเชีย</div>
+      <div class="text-[10px] muted mt-1">${l.asianNote}</div>
     </section>`;
   }
   return `
   <section class="card fade-up p-5 mb-4">
     <div class="relative w-52 h-52 mx-auto">
       <svg viewBox="0 0 200 200" class="w-full h-full -rotate-90">
-        <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#2f7bf0"/></linearGradient></defs>
-        <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(160,200,255,.12)" stroke-width="14"/>
+        <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6cc0ff"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#e3efff" stroke-width="14"/>
         <circle id="ringArc" cx="100" cy="100" r="80" fill="none" stroke="url(#rg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="502.65" stroke-dashoffset="502.65"/>
       </svg>
       <div class="absolute inset-0 flex flex-col items-center justify-center">
-        <div id="remLabel" class="text-xs text-sky-200/70"></div>
+        <div id="remLabel" class="text-xs muted"></div>
         <div id="remNum" class="text-4xl font-semibold"></div>
-        <div class="text-xs text-sky-200/60">kcal</div>
+        <div class="text-xs muted">kcal</div>
       </div>
     </div>
     <div class="grid grid-cols-2 gap-3 mt-4 text-center">
-      <div class="rounded-xl bg-navy-950/50 py-2"><div class="text-xs text-sky-200/60">กินไปแล้ว</div><div class="text-lg font-semibold"><span id="conNum">0</span> <span class="text-xs font-normal text-sky-200/60">kcal</span></div></div>
-      <div class="rounded-xl bg-navy-950/50 py-2"><div class="text-xs text-sky-200/60">เป้าหมายรายวัน</div><div class="text-lg font-semibold gold-text">${fmt(goalFor(today()))} <span class="text-xs font-normal">kcal</span></div></div>
+      <div class="soft rounded-xl py-2"><div class="text-xs muted">${l.consumed}</div><div class="text-lg font-semibold"><span id="conNum">0</span> <span class="text-xs font-normal muted">kcal</span></div></div>
+      <div class="soft rounded-xl py-2"><div class="text-xs muted">${l.dailyGoal}</div><div class="text-lg font-semibold accent">${fmt(goalFor(today()))} <span class="text-xs font-normal">kcal</span></div></div>
     </div>
   </section>
   ${bmiCard}
-  <h2 class="text-sm text-sky-200/70 mb-2 mt-5">บันทึกการกินวันนี้</h2>
+  <h2 class="text-sm muted mb-2 mt-5">${l.todayEntries}</h2>
   ${entriesHTML(today())}`;
 }
 
 function animateToday() {
-  const goal = goalFor(today()), con = dayKcal(today()), rem = goal - con, over = rem < 0;
+  const l = L(), goal = goalFor(today()), con = dayKcal(today()), rem = goal - con, over = rem < 0;
   const arc = $('ringArc');
   requestAnimationFrame(() => {
     arc.style.strokeDashoffset = 502.65 * (1 - Math.min(1, con / goal));
-    arc.style.stroke = over ? '#ff7d8f' : 'url(#rg)';
+    arc.style.stroke = over ? '#e5484d' : 'url(#rg)';
   });
-  $('remLabel').textContent = over ? 'เกินเป้าหมาย' : 'คงเหลือ';
-  $('remNum').className = 'text-4xl font-semibold ' + (over ? 'text-rose-300' : '');
+  $('remLabel').textContent = over ? l.over : l.remaining;
+  $('remNum').className = 'text-4xl font-semibold ' + (over ? 'text-rose-600' : '');
   countUp($('conNum'), lastConsumed, con);
   countUp($('remNum'), Math.abs(goal - lastConsumed), Math.abs(rem));
   lastConsumed = con;
@@ -232,6 +320,7 @@ function countUp(el, from, to) {
 }
 
 function vHistory() {
+  const l = L();
   const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return dkey(d); });
   const data = days.map(d => ({ d, has: dayEntries(d).length > 0, kcal: dayKcal(d), goal: goalFor(d) }));
   const withData = data.filter(x => x.has);
@@ -239,105 +328,111 @@ function vHistory() {
   const avg = withData.length ? withData.reduce((s, x) => s + x.kcal, 0) / withData.length : null;
   const bars = data.map(x => `
     <button onclick="viewDay='${x.d}';render()" class="flex-1 flex flex-col items-center gap-1">
-      <div class="text-[10px] ${x.has ? (x.kcal > x.goal ? 'text-rose-300' : 'text-sky-100') : 'text-sky-200/40'}">${x.has ? fmt(x.kcal) : '–'}</div>
+      <div class="text-[10px] ${x.has ? (x.kcal > x.goal ? 'text-rose-600' : 'text-blue-700') : 'muted'}">${x.has ? fmt(x.kcal) : '–'}</div>
       <div class="w-full h-28 flex items-end justify-center">
-        ${x.has ? `<div class="bar w-5 rounded-t-md" data-h="${Math.max(3, x.kcal / max * 100)}%" style="height:0;background:${x.kcal > x.goal ? '#ff7d8f' : 'linear-gradient(#8fd0ff,#2f7bf0)'}"></div>`
-                : `<div class="w-5 h-full rounded-md border border-dashed border-sky-200/20"></div>`}
+        ${x.has ? `<div class="bar w-5 rounded-t-md" data-h="${Math.max(3, x.kcal / max * 100)}%" style="height:0;background:${x.kcal > x.goal ? '#e5484d' : 'linear-gradient(#6cc0ff,#2563eb)'}"></div>`
+                : `<div class="w-5 h-full rounded-md border border-dashed border-blue-200"></div>`}
       </div>
-      <div class="text-[10px] px-1 rounded ${x.d === viewDay ? 'text-gold-300 bg-gold-300/10' : 'text-sky-200/60'}">${thDate(x.d, { weekday: 'short' })}</div>
+      <div class="text-[10px] px-1 rounded ${x.d === viewDay ? 'text-blue-700 bg-blue-100 font-medium' : 'muted'}">${fDate(x.d, { weekday: 'short' })}</div>
     </button>`).join('');
 
   const ws = [...S.weights].sort((a, b) => a.date < b.date ? -1 : 1).slice(-30);
-  let wChart = '<div class="text-sm text-sky-200/60 text-center py-4">บันทึกน้ำหนักอย่างน้อย 2 ครั้งเพื่อดูกราฟ</div>';
+  const sd = { day: 'numeric', month: 'short' };
+  let wChart = `<div class="text-sm muted text-center py-4">${l.needTwo}</div>`;
   if (ws.length >= 2) {
     const lo = Math.min(...ws.map(w => w.kg)) - 1, hi = Math.max(...ws.map(w => w.kg)) + 1;
     const pts = ws.map((w, i) => [10 + i * 280 / (ws.length - 1), 10 + (1 - (w.kg - lo) / (hi - lo)) * 80]);
-    wChart = `<svg viewBox="0 0 300 100" class="w-full"><polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#e3c57a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#f0dca8"/>`).join('')}</svg>
-      <div class="flex justify-between text-[10px] text-sky-200/60"><span>${thDate(ws[0].date, { day: 'numeric', month: 'short' })} · ${ws[0].kg} กก.</span><span>${thDate(ws[ws.length - 1].date, { day: 'numeric', month: 'short' })} · ${ws[ws.length - 1].kg} กก.</span></div>`;
+    wChart = `<svg viewBox="0 0 300 100" class="w-full"><polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#fff" stroke="#2563eb" stroke-width="2"/>`).join('')}</svg>
+      <div class="flex justify-between text-[10px] muted"><span>${fDate(ws[0].date, sd)} · ${ws[0].kg} ${l.kg}</span><span>${fDate(ws[ws.length - 1].date, sd)} · ${ws[ws.length - 1].kg} ${l.kg}</span></div>`;
   }
   const h = S.profile ? S.profile.height / 100 : null;
-  const wList = [...ws].reverse().slice(0, 5).map(w => `<div class="flex justify-between text-sm py-1.5 border-t border-sky-200/10"><span class="text-sky-200/70">${thDate(w.date, { day: 'numeric', month: 'short', year: '2-digit' })}</span><span>${w.kg} กก.${h ? ` · BMI ${(w.kg / (h * h)).toFixed(1)}` : ''}</span><button class="text-rose-300/70 text-xs" onclick="delWeight('${w.date}')">ลบ</button></div>`).join('');
+  const wList = [...ws].reverse().slice(0, 5).map(w => `<div class="flex justify-between text-sm py-1.5 border-t border-blue-100"><span class="muted">${fDate(w.date, { day: 'numeric', month: 'short', year: '2-digit' })}</span><span>${w.kg} ${l.kg}${h ? ` · BMI ${(w.kg / (h * h)).toFixed(1)}` : ''}</span><button class="text-rose-500 text-xs" onclick="delWeight('${w.date}')">${l.del}</button></div>`).join('');
   const vg = goalFor(viewDay), vk = dayKcal(viewDay), vHas = dayEntries(viewDay).length > 0;
 
   return `
   <section class="card fade-up p-4 mb-4">
-    <div class="flex justify-between items-baseline mb-3"><h2 class="text-sm text-sky-200/70">แคลอรี่ 7 วันล่าสุด</h2>
-      <div class="text-xs text-sky-200/60">${avg === null ? 'ไม่มีข้อมูล' : `เฉลี่ย <span class="text-sky-100">${fmt(avg)}</span> kcal จาก ${withData.length} วันที่บันทึก`}</div></div>
+    <div class="flex justify-between items-baseline gap-2 mb-3"><h2 class="text-sm muted">${l.last7}</h2>
+      <div class="text-xs muted text-right">${avg === null ? l.noData : l.avg(fmt(avg), withData.length)}</div></div>
     <div class="flex gap-1">${bars}</div>
   </section>
   <section class="card fade-up p-4 mb-4" style="animation-delay:80ms">
-    <div class="flex justify-between items-center mb-2"><h2 class="text-sm text-sky-200/70">น้ำหนัก</h2><button class="btn btn-ghost !py-1 !px-3 text-xs" onclick="openWeight()">+ บันทึกน้ำหนัก</button></div>
+    <div class="flex justify-between items-center mb-2"><h2 class="text-sm muted">${l.weight}</h2><button class="btn btn-ghost !py-1 !px-3 text-xs" onclick="openWeight()">${l.addWeight}</button></div>
     ${wChart}<div class="mt-2">${wList}</div>
   </section>
   <div class="flex items-center justify-between mt-5 mb-2">
-    <h2 class="text-sm text-sky-200/70">บันทึกของวัน</h2>
+    <h2 class="text-sm muted">${l.entriesOfDay}</h2>
     <input type="date" class="field !w-auto !py-1 text-sm" value="${viewDay}" max="${today()}" onchange="if(this.value){viewDay=this.value;render()}">
   </div>
-  <div class="text-xs text-sky-200/60 mb-3">${thDate(viewDay)} · ${vHas ? `กินไป ${fmt(vk)} / เป้าหมาย ${fmt(vg)} kcal · ${vk > vg ? `<span class="text-rose-300">เกิน ${fmt(vk - vg)}</span>` : `คงเหลือ ${fmt(vg - vk)}`}` : 'ไม่มีข้อมูล'}</div>
+  <div class="text-xs muted mb-3">${fDate(viewDay)} · ${vHas ? `${l.dayAte(fmt(vk), fmt(vg))} · ${vk > vg ? `<span class="text-rose-600">${l.dayOver(fmt(vk - vg))}</span>` : l.dayLeft(fmt(vg - vk))}` : l.noData}</div>
   ${entriesHTML(viewDay)}`;
 }
 
 function profileFields(p, withWeight) {
-  p = p || {};
+  const l = L(); p = p || {};
   return `
   <div class="grid grid-cols-2 gap-3">
-    <label class="text-xs text-sky-200/70">เพศ<select id="pSex" class="field mt-1"><option value="male" ${p.sex === 'male' ? 'selected' : ''}>ชาย</option><option value="female" ${p.sex === 'female' ? 'selected' : ''}>หญิง</option></select></label>
-    <label class="text-xs text-sky-200/70">อายุ (ปี)<input id="pAge" type="number" inputmode="numeric" min="10" max="100" class="field mt-1" value="${p.age ?? ''}"></label>
-    <label class="text-xs text-sky-200/70">ส่วนสูง (ซม.)<input id="pHeight" type="number" inputmode="decimal" min="100" max="230" class="field mt-1" value="${p.height ?? ''}"></label>
-    ${withWeight ? `<label class="text-xs text-sky-200/70">น้ำหนัก (กก.)<input id="pWeight" type="number" inputmode="decimal" min="25" max="300" step="0.1" class="field mt-1"></label>` : `<div class="text-xs text-sky-200/70">น้ำหนักล่าสุด<button class="field mt-1 text-left" onclick="openWeight()">${latestWeight() ?? '–'} กก. ✎</button></div>`}
+    <label class="text-xs muted">${l.sex}<select id="pSex" class="field mt-1"><option value="male" ${p.sex === 'male' ? 'selected' : ''}>${l.male}</option><option value="female" ${p.sex === 'female' ? 'selected' : ''}>${l.female}</option></select></label>
+    <label class="text-xs muted">${l.age}<input id="pAge" type="number" inputmode="numeric" min="10" max="100" class="field mt-1" value="${p.age ?? ''}"></label>
+    <label class="text-xs muted">${l.height}<input id="pHeight" type="number" inputmode="decimal" min="100" max="230" class="field mt-1" value="${p.height ?? ''}"></label>
+    ${withWeight ? `<label class="text-xs muted">${l.weightKg}<input id="pWeight" type="number" inputmode="decimal" min="25" max="300" step="0.1" class="field mt-1"></label>` : `<div class="text-xs muted">${l.latestWeight}<button class="field mt-1 text-left" onclick="openWeight()">${latestWeight() ?? '–'} ${l.kg} ✎</button></div>`}
   </div>
-  <label class="block text-xs text-sky-200/70 mt-3">ระดับกิจกรรม<select id="pAct" class="field mt-1">${ACT.map(a => `<option value="${a[0]}" ${p.activity === a[0] ? 'selected' : ''}>${a[1]}</option>`).join('')}</select></label>
-  <label class="block text-xs text-sky-200/70 mt-3">เป้าหมายน้ำหนัก<select id="pGoal" class="field mt-1">${Object.entries(GOALS).map(([k, v]) => `<option value="${k}" ${(p.goalType || 'keep') === k ? 'selected' : ''}>${v[0]}${v[1] ? ` (${v[1] > 0 ? '+' : ''}${v[1]} kcal/วัน)` : ''}</option>`).join('')}</select></label>`;
+  <label class="block text-xs muted mt-3">${l.activity}<select id="pAct" class="field mt-1">${ACT.map((a, i) => `<option value="${a}" ${p.activity === a ? 'selected' : ''}>${l.act[i]}</option>`).join('')}</select></label>
+  <label class="block text-xs muted mt-3">${l.weightGoal}<select id="pGoal" class="field mt-1">${Object.entries(GOALS).map(([k, v]) => `<option value="${k}" ${(p.goalType || 'keep') === k ? 'selected' : ''}>${l.goal[k]}${v ? ` (${v > 0 ? '+' : ''}${v} ${l.perDay})` : ''}</option>`).join('')}</select></label>`;
 }
 function readProfile() {
-  const p = { sex: $('pSex').value, age: +$('pAge').value, height: +$('pHeight').value, activity: +$('pAct').value, goalType: $('pGoal').value };
-  if (!(p.age >= 10 && p.age <= 100)) return toast('กรุณากรอกอายุ 10–100 ปี', true), null;
-  if (!(p.height >= 100 && p.height <= 230)) return toast('กรุณากรอกส่วนสูง 100–230 ซม.', true), null;
+  const l = L(), p = { sex: $('pSex').value, age: +$('pAge').value, height: +$('pHeight').value, activity: +$('pAct').value, goalType: $('pGoal').value };
+  if (!(p.age >= 10 && p.age <= 100)) return toast(l.errAge, true), null;
+  if (!(p.height >= 100 && p.height <= 230)) return toast(l.errHeight, true), null;
   return p;
 }
 
 function vSettings() {
-  const hasKey = !!localStorage.getItem(KEY_API), t = tdee(), p = S.profile;
+  const l = L(), hasKey = !!localStorage.getItem(KEY_API), t = tdee(), p = S.profile, lang = S.settings.lang;
+  const lb = (code, name) => `<button class="btn ${lang === code ? 'btn-primary' : 'btn-ghost'}" onclick="setLang('${code}')">${name}</button>`;
   return `
   <section class="card fade-up p-4 mb-4">
-    <h2 class="text-sm text-sky-200/70 mb-3">โปรไฟล์</h2>
+    <h2 class="text-sm muted mb-3">🌐 ${l.language}</h2>
+    <div class="grid grid-cols-2 gap-3">${lb('th', 'ไทย')}${lb('en', 'English')}</div>
+  </section>
+  <section class="card fade-up p-4 mb-4" style="animation-delay:60ms">
+    <h2 class="text-sm muted mb-3">${l.profile}</h2>
     ${profileFields(p)}
-    <div class="rounded-xl bg-navy-950/50 p-3 mt-4 text-sm">
-      <div class="flex justify-between"><span class="text-sky-200/70">พลังงานที่ร่างกายใช้ต่อวัน (TDEE)</span><span>${t ? fmt(t) : '–'} kcal</span></div>
-      <div class="flex justify-between mt-1"><span class="text-sky-200/70">เป้าหมายที่คำนวณได้</span><span class="gold-text font-medium">${autoGoal() ? fmt(autoGoal()) : '–'} kcal</span></div>
+    <div class="soft rounded-xl p-3 mt-4 text-sm">
+      <div class="flex justify-between gap-2"><span class="muted">${l.tdee}</span><span class="shrink-0">${t ? fmt(t) : '–'} kcal</span></div>
+      <div class="flex justify-between gap-2 mt-1"><span class="muted">${l.calcGoal}</span><span class="accent font-medium shrink-0">${autoGoal() ? fmt(autoGoal()) : '–'} kcal</span></div>
     </div>
-    <label class="block text-xs text-sky-200/70 mt-3">กำหนดเป้าหมายเอง (kcal/วัน) — เว้นว่างเพื่อใช้ค่าที่คำนวณ
+    <label class="block text-xs muted mt-3">${l.customGoal}
       <input id="pCustom" type="number" inputmode="numeric" min="800" max="6000" class="field mt-1" placeholder="${autoGoal() ?? ''}" value="${p && p.customGoal ? p.customGoal : ''}"></label>
-    <button class="btn btn-primary w-full mt-4" onclick="saveProfile()">บันทึกโปรไฟล์</button>
-    <p class="text-[10px] text-sky-200/40 mt-2">เป้าหมายใหม่มีผลตั้งแต่วันนี้ ไม่เปลี่ยนประวัติของวันที่ผ่านมา</p>
+    <button class="btn btn-primary w-full mt-4" onclick="saveProfile()">${l.saveProfile}</button>
+    <p class="text-[10px] muted mt-2">${l.goalNote}</p>
   </section>
-  <section class="card fade-up p-4 mb-4" style="animation-delay:80ms">
-    <h2 class="text-sm text-sky-200/70 mb-1">AI วิเคราะห์รูปอาหาร</h2>
-    <p class="text-xs text-sky-200/50 mb-3">ใช้ API key ของ OpenAI ของคุณเอง key เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น และส่งตรงไปที่ OpenAI</p>
-    <div class="text-xs mb-2 ${hasKey ? 'text-emerald-300' : 'text-sky-200/60'}">${hasKey ? '● บันทึก key แล้ว' : '○ ยังไม่ได้ใส่ key'}</div>
-    <input id="sKey" type="password" autocomplete="off" class="field" placeholder="${hasKey ? 'ใส่ key ใหม่เพื่อเปลี่ยน' : 'sk-...'}">
-    <div class="grid grid-cols-2 gap-3 mt-3"><button class="btn btn-primary" onclick="saveKey($('sKey').value)">บันทึก key</button><button class="btn btn-ghost" onclick="localStorage.removeItem(KEY_API);toast('ลบ key แล้ว');render()">ลบ key</button></div>
-    <label class="block text-xs text-sky-200/70 mt-4">โมเดล<input id="sModel" class="field mt-1" value="${esc(S.settings.model)}" onchange="S.settings.model=this.value.trim()||DEFAULT_MODEL;save();toast('บันทึกโมเดลแล้ว')"></label>
+  <section class="card fade-up p-4 mb-4" style="animation-delay:120ms">
+    <h2 class="text-sm muted mb-1">${l.aiTitle}</h2>
+    <p class="text-xs muted mb-3">${l.aiDesc}</p>
+    <div class="text-xs mb-2 ${hasKey ? 'text-emerald-600' : 'muted'}">${hasKey ? l.keyOn : l.keyOff}</div>
+    <input id="sKey" type="password" autocomplete="off" class="field" placeholder="${hasKey ? l.keyPhNew : 'sk-...'}">
+    <div class="grid grid-cols-2 gap-3 mt-3"><button class="btn btn-primary" onclick="saveKey($('sKey').value)">${l.saveKey}</button><button class="btn btn-ghost" onclick="localStorage.removeItem(KEY_API);toast(L().keyDeleted);render()">${l.delKey}</button></div>
+    <label class="block text-xs muted mt-4">${l.model}<input id="sModel" class="field mt-1" value="${esc(S.settings.model)}" onchange="S.settings.model=this.value.trim()||DEFAULT_MODEL;save();toast(L().modelSaved)"></label>
   </section>
-  <section class="card fade-up p-4 mb-4" style="animation-delay:160ms">
-    <h2 class="text-sm text-sky-200/70 mb-1">สำรองข้อมูล</h2>
-    <p class="text-xs text-sky-200/50 mb-3">ข้อมูลอยู่ในเบราว์เซอร์เครื่องนี้เท่านั้น ไฟล์ที่ส่งออกไม่รวม API key</p>
-    <div class="grid grid-cols-2 gap-3"><button class="btn btn-ghost" onclick="exportData()">ส่งออก JSON</button>
-      <label class="btn btn-ghost text-center cursor-pointer">นำเข้า JSON<input type="file" accept="application/json,.json" class="hidden" onchange="importData(this.files[0]);this.value=''"></label></div>
-    <button class="btn btn-danger w-full mt-3" onclick="clearAll()">ลบข้อมูลทั้งหมด</button>
+  <section class="card fade-up p-4 mb-4" style="animation-delay:180ms">
+    <h2 class="text-sm muted mb-1">${l.backup}</h2>
+    <p class="text-xs muted mb-3">${l.backupDesc}</p>
+    <div class="grid grid-cols-2 gap-3"><button class="btn btn-ghost" onclick="exportData()">${l.exportBtn}</button>
+      <label class="btn btn-ghost text-center cursor-pointer">${l.importBtn}<input type="file" accept="application/json,.json" class="hidden" onchange="importData(this.files[0]);this.value=''"></label></div>
+    <button class="btn btn-danger w-full mt-3" onclick="clearAll()">${l.clearAll}</button>
   </section>`;
 }
 
 /* ---------- actions: profile / weight / key / backup ---------- */
 function saveProfile() {
-  const p = readProfile(); if (!p) return;
+  const l = L(), p = readProfile(); if (!p) return;
   const c = +$('pCustom').value;
-  if ($('pCustom').value && !(c >= 800 && c <= 6000)) return toast('เป้าหมายที่กำหนดเองต้องอยู่ระหว่าง 800–6,000', true);
-  p.customGoal = c || null; S.profile = p; syncTodayGoal(); save(); toast('บันทึกโปรไฟล์แล้ว'); render();
+  if ($('pCustom').value && !(c >= 800 && c <= 6000)) return toast(l.errCustom, true);
+  p.customGoal = c || null; S.profile = p; syncTodayGoal(); save(); toast(l.profileSaved); render();
 }
 function saveKey(v) {
-  v = (v || '').trim(); if (!v) return toast('กรุณาใส่ API key', true), false;
-  localStorage.setItem(KEY_API, v); toast('บันทึก key แล้ว'); if (tab === 'settings') render(); return true;
+  v = (v || '').trim(); if (!v) return toast(L().errKey, true), false;
+  localStorage.setItem(KEY_API, v); toast(L().keySaved); if (tab === 'settings') render(); return true;
 }
 function exportData() {
   const a = document.createElement('a');
@@ -351,106 +446,114 @@ function importData(file) {
     try {
       const d = JSON.parse(r.result);
       if (!d || !Array.isArray(d.entries) || !Array.isArray(d.weights)) throw 0;
-      if (!confirm(`นำเข้าข้อมูล ${d.entries.length} บันทึก และแทนที่ข้อมูลปัจจุบันทั้งหมด?`)) return;
-      S = norm(d); save(); toast('นำเข้าข้อมูลแล้ว'); boot();
-    } catch (e) { toast('ไฟล์ไม่ถูกต้อง นำเข้าไม่ได้', true); }
+      if (!confirm(L().importConfirm(d.entries.length))) return;
+      S = norm(d); save(); toast(L().imported); boot();
+    } catch (e) { toast(L().badFile, true); }
   };
   r.readAsText(file);
 }
 function clearAll() {
-  if (!confirm('ลบข้อมูลทั้งหมดรวมถึง API key? การลบนี้ย้อนกลับไม่ได้')) return;
-  localStorage.removeItem(KEY); localStorage.removeItem(KEY_API); S = norm({}); lastConsumed = 0; boot();
+  if (!confirm(L().clearConfirm)) return;
+  const lang = S.settings.lang;
+  localStorage.removeItem(KEY); localStorage.removeItem(KEY_API); S = norm({}); S.settings.lang = lang; lastConsumed = 0; boot();
 }
 function openWeight() {
+  const l = L();
   openSheet(`
-    <h2 class="text-lg font-medium mb-4">บันทึกน้ำหนัก</h2>
+    <h2 class="text-lg font-medium mb-4">${l.recordWeight}</h2>
     <div class="grid grid-cols-2 gap-3">
-      <label class="text-xs text-sky-200/70">น้ำหนัก (กก.)<input id="wKg" type="number" inputmode="decimal" step="0.1" min="25" max="300" class="field mt-1" value="${latestWeight() ?? ''}"></label>
-      <label class="text-xs text-sky-200/70">วันที่ชั่ง<input id="wDate" type="date" class="field mt-1" value="${today()}" max="${today()}"></label>
+      <label class="text-xs muted">${l.weightKg}<input id="wKg" type="number" inputmode="decimal" step="0.1" min="25" max="300" class="field mt-1" value="${latestWeight() ?? ''}"></label>
+      <label class="text-xs muted">${l.weighDate}<input id="wDate" type="date" class="field mt-1" value="${today()}" max="${today()}"></label>
     </div>
-    <div class="grid grid-cols-2 gap-3 mt-5"><button class="btn btn-ghost" onclick="closeSheet()">ยกเลิก</button><button class="btn btn-primary" onclick="saveWeight()">บันทึก</button></div>`);
+    <div class="grid grid-cols-2 gap-3 mt-5"><button class="btn btn-ghost" onclick="closeSheet()">${l.cancel}</button><button class="btn btn-primary" onclick="saveWeight()">${l.save}</button></div>`);
 }
 function saveWeight() {
   const kg = +$('wKg').value, date = $('wDate').value;
-  if (!(kg >= 25 && kg <= 300) || !date) return toast('กรุณากรอกน้ำหนัก 25–300 กก.', true);
+  if (!(kg >= 25 && kg <= 300) || !date) return toast(L().errWeight, true);
   S.weights = S.weights.filter(w => w.date !== date).concat({ date, kg });
-  syncTodayGoal(); save(); closeSheet(); toast('บันทึกน้ำหนักแล้ว'); render();
+  syncTodayGoal(); save(); closeSheet(); toast(L().weightSaved); render();
 }
 function delWeight(date) {
-  if (S.weights.length <= 1) return toast('ต้องมีบันทึกน้ำหนักอย่างน้อย 1 รายการ', true);
-  if (!confirm('ลบบันทึกน้ำหนักนี้?')) return;
+  if (S.weights.length <= 1) return toast(L().needOneWeight, true);
+  if (!confirm(L().delWeightConfirm)) return;
   S.weights = S.weights.filter(w => w.date !== date); syncTodayGoal(); save(); render();
 }
 function openOnboard() {
+  const l = L();
   openSheet(`
-    <h2 class="text-xl font-medium">ยินดีต้อนรับสู่ Cal<span class="gold-text">Snap</span></h2>
-    <p class="text-sm text-sky-200/60 mb-4">กรอกข้อมูลร่างกายเพื่อคำนวณเป้าหมายแคลอรี่รายวันและ BMI ของคุณ</p>
+    <div class="flex justify-between items-start gap-2">
+      <h2 class="text-xl font-medium">${l.welcome} Cal<span class="accent">Snap</span></h2>
+      <button class="btn btn-ghost !py-1 !px-3 text-xs shrink-0" onclick="toggleLang()">🌐 ${l.other}</button>
+    </div>
+    <p class="text-sm muted mb-4 mt-1">${l.onboardDesc}</p>
     ${profileFields(null, true)}
-    <button class="btn btn-primary w-full mt-5" onclick="finishOnboard()">เริ่มใช้งาน</button>`, true);
+    <button class="btn btn-primary w-full mt-5" onclick="finishOnboard()">${l.start}</button>`, true);
+  onboarding = true;
 }
 function finishOnboard() {
   const p = readProfile(); if (!p) return;
   const kg = +$('pWeight').value;
-  if (!(kg >= 25 && kg <= 300)) return toast('กรุณากรอกน้ำหนัก 25–300 กก.', true);
+  if (!(kg >= 25 && kg <= 300)) return toast(L().errWeight, true);
   p.customGoal = null; S.profile = p; S.weights = [{ date: today(), kg }];
   syncTodayGoal(); save(); closeSheet(true); render();
 }
 
 /* ---------- sheet ---------- */
 function openSheet(html, locked) {
-  sheetLocked = !!locked; $('sheet').innerHTML = html;
+  sheetLocked = !!locked; onboarding = false; $('sheet').innerHTML = html;
   $('sheet').classList.remove('sheet-in'); void $('sheet').offsetWidth; $('sheet').classList.add('sheet-in');
   $('overlay').classList.remove('hidden'); document.body.style.overflow = 'hidden';
 }
 function closeSheet(force) {
   if (sheetLocked && !force) return;
-  sheetLocked = false; draft = null; $('overlay').classList.add('hidden'); document.body.style.overflow = '';
+  sheetLocked = false; onboarding = false; draft = null; $('overlay').classList.add('hidden'); document.body.style.overflow = '';
 }
 
 /* ---------- meal entry ---------- */
 function openEntry(id) {
-  const e = id && S.entries.find(x => x.id === id);
+  const l = L(), e = id && S.entries.find(x => x.id === id);
   draft = e ? JSON.parse(JSON.stringify(e)) : { id: null, ts: Date.now(), items: [{ name: '', portion: '', kcal: '' }], thumb: null, hint: '', ai: false };
   draft.aiImg = null;
   openSheet(`
-    <div class="flex justify-between items-center mb-4"><h2 class="text-lg font-medium">${e ? 'แก้ไขบันทึกการกิน' : 'เพิ่มบันทึกการกิน'}</h2><button class="text-sky-200/60 text-xl px-2" onclick="closeSheet()" aria-label="ปิด">✕</button></div>
+    <div class="flex justify-between items-center mb-4"><h2 class="text-lg font-medium">${e ? l.editEntry : l.addEntry}</h2><button class="muted text-xl px-2" onclick="closeSheet()" aria-label="${l.close}">✕</button></div>
     <div id="photoBox"></div>
     <div class="grid grid-cols-2 gap-3 mb-3">
-      <label class="btn btn-ghost text-center cursor-pointer">📷 ถ่ายรูป<input type="file" accept="image/*" capture="environment" class="hidden" onchange="pickImage(this.files[0]);this.value=''"></label>
-      <label class="btn btn-ghost text-center cursor-pointer">🖼️ เลือกรูป<input type="file" accept="image/*" class="hidden" onchange="pickImage(this.files[0]);this.value=''"></label>
+      <label class="btn btn-ghost text-center cursor-pointer">${l.takePhoto}<input type="file" accept="image/*" capture="environment" class="hidden" onchange="pickImage(this.files[0]);this.value=''"></label>
+      <label class="btn btn-ghost text-center cursor-pointer">${l.pickPhoto}<input type="file" accept="image/*" class="hidden" onchange="pickImage(this.files[0]);this.value=''"></label>
     </div>
     <div id="aiBox" class="hidden mb-4">
-      <input id="eHint" class="field mb-2" maxlength="200" placeholder="คำใบ้ให้ AI (ไม่บังคับ) เช่น ข้าวครึ่งจาน ไม่ใส่น้ำตาล" value="${esc(draft.hint)}" oninput="draft.hint=this.value">
-      <button id="aiBtn" class="btn btn-primary w-full" onclick="analyze()">✨ วิเคราะห์ด้วย AI</button>
-      <div id="keyBox" class="hidden mt-3 rounded-xl bg-navy-950/50 p-3">
-        <div class="text-xs text-sky-200/70 mb-2">ต้องใช้ API key ของ OpenAI เพื่อวิเคราะห์รูป (เก็บไว้ในเครื่องนี้เท่านั้น)</div>
-        <div class="flex gap-2"><input id="eKey" type="password" autocomplete="off" class="field" placeholder="sk-..."><button class="btn btn-primary shrink-0" onclick="if(saveKey($('eKey').value)){$('keyBox').classList.add('hidden');analyze()}">ใช้ key</button></div>
+      <input id="eHint" class="field mb-2" maxlength="200" placeholder="${l.hintPh}" value="${esc(draft.hint)}" oninput="draft.hint=this.value">
+      <button id="aiBtn" class="btn btn-primary w-full" onclick="analyze()">${l.analyze}</button>
+      <div id="keyBox" class="hidden mt-3 soft rounded-xl p-3">
+        <div class="text-xs muted mb-2">${l.needKey}</div>
+        <div class="flex gap-2"><input id="eKey" type="password" autocomplete="off" class="field" placeholder="sk-..."><button class="btn btn-primary shrink-0" onclick="if(saveKey($('eKey').value)){$('keyBox').classList.add('hidden');analyze()}">${l.useKey}</button></div>
       </div>
       <div id="aiMsg" class="text-xs mt-2"></div>
     </div>
-    <div class="flex justify-between items-center mb-2"><h3 class="text-sm text-sky-200/70">รายการอาหาร</h3><div class="text-sm">รวม <span id="eTotal" class="gold-text font-semibold">0</span> kcal</div></div>
+    <div class="flex justify-between items-center mb-2"><h3 class="text-sm muted">${l.foodItems}</h3><div class="text-sm">${l.total} <span id="eTotal" class="accent font-semibold">0</span> kcal</div></div>
     <div id="items"></div>
-    <button class="btn btn-ghost w-full text-sm mb-4" onclick="draft.items.push({name:'',portion:'',kcal:''});renderItems()">+ เพิ่มรายการอาหาร</button>
-    <label class="block text-xs text-sky-200/70 mb-4">วันและเวลาที่กิน<input id="eTime" type="datetime-local" class="field mt-1" value="${dtLocal(draft.ts)}" max="${dtLocal(Date.now() + 60000)}"></label>
+    <button class="btn btn-ghost w-full text-sm mb-4" onclick="draft.items.push({name:'',portion:'',kcal:''});renderItems()">${l.addItem}</button>
+    <label class="block text-xs muted mb-4">${l.eatTime}<input id="eTime" type="datetime-local" class="field mt-1" value="${dtLocal(draft.ts)}" max="${dtLocal(Date.now() + 60000)}"></label>
     <div class="grid ${e ? 'grid-cols-3' : 'grid-cols-1'} gap-3">
-      ${e ? `<button class="btn btn-danger" onclick="deleteEntry()">ลบ</button>` : ''}
-      <button class="btn btn-primary ${e ? 'col-span-2' : ''}" onclick="saveEntry()">บันทึก</button>
+      ${e ? `<button class="btn btn-danger" onclick="deleteEntry()">${l.del}</button>` : ''}
+      <button class="btn btn-primary ${e ? 'col-span-2' : ''}" onclick="saveEntry()">${l.save}</button>
     </div>`);
   renderPhoto(); renderItems();
 }
 function renderPhoto() {
-  $('photoBox').innerHTML = draft.thumb ? `<img src="${draft.aiImg || draft.thumb}" alt="รูปอาหาร" class="w-full max-h-56 object-cover rounded-2xl mb-3">` : '';
+  $('photoBox').innerHTML = draft.thumb ? `<img src="${draft.aiImg || draft.thumb}" alt="${L().photoAlt}" class="w-full max-h-56 object-cover rounded-2xl mb-3">` : '';
   $('aiBox').classList.toggle('hidden', !draft.aiImg);
 }
 function renderItems() {
+  const l = L();
   $('items').innerHTML = draft.items.map((it, i) => `
-    <div class="rounded-xl bg-navy-950/50 p-2 mb-2">
+    <div class="soft rounded-xl p-2 mb-2">
       <div class="flex gap-2">
-        <input class="field" placeholder="ชื่ออาหาร" maxlength="80" value="${esc(it.name)}" oninput="draft.items[${i}].name=this.value">
-        <button class="text-rose-300/80 px-2" aria-label="ลบรายการ" onclick="draft.items.splice(${i},1);renderItems()">✕</button>
+        <input class="field" placeholder="${l.foodName}" maxlength="80" value="${esc(it.name)}" oninput="draft.items[${i}].name=this.value">
+        <button class="text-rose-500 px-2" aria-label="${l.delItem}" onclick="draft.items.splice(${i},1);renderItems()">✕</button>
       </div>
       <div class="grid grid-cols-2 gap-2 mt-2">
-        <input class="field" placeholder="ปริมาณ เช่น 1 จาน" maxlength="40" value="${esc(it.portion)}" oninput="draft.items[${i}].portion=this.value">
+        <input class="field" placeholder="${l.portionPh}" maxlength="40" value="${esc(it.portion)}" oninput="draft.items[${i}].portion=this.value">
         <input class="field" type="number" inputmode="numeric" min="0" max="9999" placeholder="kcal" value="${esc(it.kcal)}" oninput="draft.items[${i}].kcal=this.value;updTotal()">
       </div>
     </div>`).join('');
@@ -471,17 +574,17 @@ function pickImage(file) {
     draft.aiImg = scaleImage(img, 1024, .82); draft.thumb = scaleImage(img, 300, .7);
     URL.revokeObjectURL(url); renderPhoto(); $('aiMsg').textContent = '';
   };
-  img.onerror = () => { URL.revokeObjectURL(url); toast('เปิดรูปนี้ไม่ได้', true); };
+  img.onerror = () => { URL.revokeObjectURL(url); toast(L().cantOpen, true); };
   img.src = url;
 }
 
 async function analyze() {
   if (!draft || !draft.aiImg) return;
-  const key = localStorage.getItem(KEY_API);
+  const l = L(), key = localStorage.getItem(KEY_API);
   if (!key) { $('keyBox').classList.remove('hidden'); return; }
   const btn = $('aiBtn'), msg = $('aiMsg'), mine = draft;
-  btn.disabled = true; btn.classList.add('shimmer', 'opacity-80'); btn.textContent = 'กำลังวิเคราะห์…'; msg.textContent = '';
-  const fail = t => { msg.className = 'text-xs mt-2 text-rose-300'; msg.textContent = t + ' — ลองใหม่ หรือกรอกรายการอาหารเองด้านล่างได้เลย'; };
+  btn.disabled = true; btn.classList.add('shimmer', 'opacity-80'); btn.textContent = l.analyzing; msg.textContent = '';
+  const fail = t => { msg.className = 'text-xs mt-2 text-rose-600'; msg.textContent = t + l.failSuffix; };
   try {
     const res = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
@@ -490,9 +593,9 @@ async function analyze() {
         model: S.settings.model || DEFAULT_MODEL,
         max_completion_tokens: 4000,
         messages: [
-          { role: 'system', content: 'คุณเป็นนักโภชนาการ ดูรูปแล้วระบุอาหารทุกอย่างที่เห็น แยกเป็นรายการ ตั้งชื่อเป็นภาษาไทย ประมาณปริมาณที่เห็นในรูปเป็นข้อความสั้น (เช่น "1 จาน", "ประมาณ 150 กรัม") และประมาณพลังงานเป็นกิโลแคลอรี่ของปริมาณนั้นอย่างสมเหตุสมผล ไม่ประเมินต่ำหรือสูงเกินจริง ถ้ารูปไม่มีอาหารหรือเครื่องดื่ม ให้ is_food เป็น false และ items เป็นอาร์เรย์ว่าง' },
+          { role: 'system', content: 'You are a nutritionist. Look at the photo and list every food and drink you can see as separate items. ' + l.aiLang + '. Give the portion visible in the photo as a short text (for example "1 plate" or "about 150 g") and estimate the energy of that portion in kilocalories realistically, neither too low nor too high. If the photo contains no food or drink, set is_food to false and items to an empty array.' },
           { role: 'user', content: [
-            { type: 'text', text: draft.hint ? 'ข้อมูลเพิ่มเติมจากผู้ใช้: ' + draft.hint : 'ประมาณแคลอรี่ของอาหารในรูปนี้' },
+            { type: 'text', text: draft.hint ? l.userHint + draft.hint : l.userDefault },
             { type: 'image_url', image_url: { url: draft.aiImg, detail: 'auto' } }
           ] }
         ],
@@ -507,43 +610,45 @@ async function analyze() {
     if (draft !== mine) return;
     if (!res.ok) {
       let detail = ''; try { detail = (await res.json()).error.message; } catch (e) {}
-      const map = { 401: 'API key ไม่ถูกต้อง ตรวจสอบในหน้าตั้งค่า', 403: 'key นี้ไม่มีสิทธิ์ใช้โมเดลนี้', 404: 'ไม่พบโมเดล "' + S.settings.model + '" ตรวจชื่อโมเดลในหน้าตั้งค่า', 429: 'เครดิตหมดหรือเรียกใช้ถี่เกินไป' };
-      return fail((map[res.status] || 'OpenAI ตอบกลับผิดพลาด (' + res.status + ')') + (detail && !map[res.status] ? ': ' + detail : ''));
+      const map = { 401: l.e401, 403: l.e403, 404: l.e404(S.settings.model), 429: l.e429 };
+      return fail(map[res.status] || l.eOther(res.status) + (detail ? ': ' + detail : ''));
     }
     const data = await res.json(), choice = data.choices && data.choices[0];
-    if (!choice || choice.message.refusal || !choice.message.content) return fail('AI ไม่สามารถวิเคราะห์รูปนี้ได้');
+    if (!choice || choice.message.refusal || !choice.message.content) return fail(l.eNoAnalyze);
     const out = JSON.parse(choice.message.content);
-    if (!out.is_food || !out.items.length) return fail('ไม่พบอาหารในรูปนี้');
+    if (!out.is_food || !out.items.length) return fail(l.eNoFood);
     draft.items = out.items.map(i => ({ name: i.name, portion: i.portion, kcal: Math.max(0, Math.round(i.kcal)) }));
     draft.ai = true; renderItems();
-    msg.className = 'text-xs mt-2 text-gold-300';
-    msg.textContent = '⚠ ค่าประมาณจาก AI อาจคลาดเคลื่อน โปรดตรวจและแก้ไขก่อนกดบันทึก';
+    msg.className = 'text-xs mt-2 text-amber-600';
+    msg.textContent = l.aiWarn;
   } catch (e) {
     if (draft !== mine) return;
-    fail(e instanceof TypeError ? 'เชื่อมต่อ OpenAI ไม่ได้ ตรวจสอบอินเทอร์เน็ต' : 'อ่านผลลัพธ์จาก AI ไม่ได้');
+    fail(e instanceof TypeError ? l.eNet : l.eParse);
   } finally {
-    if (draft === mine && btn.isConnected) { btn.disabled = false; btn.classList.remove('shimmer', 'opacity-80'); btn.textContent = '✨ วิเคราะห์ด้วย AI อีกครั้ง'; }
+    if (draft === mine && btn.isConnected) { btn.disabled = false; btn.classList.remove('shimmer', 'opacity-80'); btn.textContent = l.analyzeAgain; }
   }
 }
 
 function saveEntry() {
-  const items = draft.items.map(i => ({ name: (i.name || '').trim(), portion: (i.portion || '').trim(), kcal: Math.round(+i.kcal) })).filter(i => i.name || i.kcal);
-  if (!items.length) return toast('เพิ่มรายการอาหารอย่างน้อย 1 รายการ', true);
-  if (items.some(i => !i.name)) return toast('กรุณาใส่ชื่ออาหารให้ครบ', true);
-  if (items.some(i => !(i.kcal >= 0 && i.kcal <= 9999) || draft.items.find(d => (d.name || '').trim() === i.name && d.kcal === ''))) return toast('กรุณาใส่แคลอรี่ให้ครบ (0–9,999)', true);
+  const l = L();
+  const raw = draft.items.filter(i => (i.name || '').trim() || String(i.kcal ?? '').trim() !== '');
+  if (!raw.length) return toast(l.needItem, true);
+  if (raw.some(i => !(i.name || '').trim())) return toast(l.needName, true);
+  if (raw.some(i => String(i.kcal ?? '').trim() === '' || !(+i.kcal >= 0 && +i.kcal <= 9999))) return toast(l.needKcal, true);
+  const items = raw.map(i => ({ name: i.name.trim(), portion: (i.portion || '').trim(), kcal: Math.round(+i.kcal) }));
   const ts = new Date($('eTime').value).getTime();
-  if (!ts || ts > Date.now() + 120000) return toast('วันและเวลาไม่ถูกต้อง', true);
+  if (!ts || ts > Date.now() + 120000) return toast(l.badTime, true);
   const e = { id: draft.id || Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts, items, ai: !!draft.ai };
   if (draft.thumb) e.thumb = draft.thumb;
   if (draft.hint) e.hint = draft.hint;
   S.entries = S.entries.filter(x => x.id !== e.id).concat(e);
   const day = dkey(ts); if (S.goals[day] == null) S.goals[day] = currentGoal();
   if (!save()) return;
-  closeSheet(); toast('บันทึกแล้ว'); render();
+  closeSheet(); toast(l.saved); render();
 }
 function deleteEntry() {
-  if (!confirm('ลบบันทึกการกินนี้? การลบย้อนกลับไม่ได้')) return;
-  S.entries = S.entries.filter(x => x.id !== draft.id); save(); closeSheet(); toast('ลบแล้ว'); render();
+  if (!confirm(L().delEntryConfirm)) return;
+  S.entries = S.entries.filter(x => x.id !== draft.id); save(); closeSheet(); toast(L().deleted); render();
 }
 
 /* ---------- boot ---------- */
